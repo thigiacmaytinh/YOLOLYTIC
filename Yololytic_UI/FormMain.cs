@@ -50,6 +50,9 @@ namespace Yololytic
 
 #if HAVE_CUDA
             this.Text += " [CUDA]";
+#else
+            lbl_CUDA.Visible = false;
+            lbl_VRAM.Visible = false;
 #endif
             this.Text += " " + TGMTutil.GetVersion();
 #if DEBUG
@@ -68,14 +71,15 @@ namespace Yololytic
             txt_weightPath.Text = TGMTregistry.GetInstance().ReadString("txt_weightPath");
             txt_classesPath.Text = TGMTregistry.GetInstance().ReadString("txt_classesPath");
 
-            Program.selectClass = TGMTregistry.GetInstance().ReadBool("selectClass", Program.selectClass);
-            chk_selectClass.Checked = Program.selectClass;
-            cb_class.Enabled = Program.selectClass;
+            //Program.enableFilterClass = TGMTregistry.GetInstance().ReadBool("selectClass", Program.enableFilterClass);
+            //chk_selectClass.Checked = Program.enableFilterClass;
+            //cb_class.Enabled = Program.enableFilterClass;
 
-            Program.inputWidth = TGMTregistry.GetInstance().ReadInt("txt_inputWidth", 640);
+
+            Program.inputWidth = TGMTregistry.GetInstance().ReadInt("inputWidth", Program.inputWidth);
             txt_inputWidth.Text = Program.inputWidth.ToString();
 
-            Program.inputHeight = TGMTregistry.GetInstance().ReadInt("txt_inputHeight", 640);
+            Program.inputHeight = TGMTregistry.GetInstance().ReadInt("inputHeight", Program.inputHeight);
             txt_inputHeight.Text = Program.inputHeight.ToString();
 
             Program.minScoreEnabled = TGMTregistry.GetInstance().ReadBool("chk_minScore", Program.minScoreEnabled);
@@ -83,8 +87,13 @@ namespace Yololytic
             Program.minScore = TGMTregistry.GetInstance().ReadFloat("txt_minScore", Program.minScore);
             txt_minScore.Text = Program.minScore.ToString();
 
-            chk_drawRect.Checked = TGMTregistry.GetInstance().ReadBool("chk_drawRect");
-            chk_drawText.Checked = TGMTregistry.GetInstance().ReadBool("chk_drawText");
+
+            Program.drawRect = TGMTregistry.GetInstance().ReadBool("drawRect", Program.drawRect);
+            chk_drawRect.Checked = Program.drawRect;
+
+            Program.drawText = TGMTregistry.GetInstance().ReadBool("drawText", Program.drawText);
+            chk_drawText.Checked = Program.drawText;
+
             txt_numEngine.Value = TGMTregistry.GetInstance().ReadInt("txt_numEngine", 1);
 
             btn_loadModel.Enabled = txt_weightPath.Text != "" && txt_classesPath.Text != "";
@@ -161,7 +170,7 @@ namespace Yololytic
             txt_classesPath.Text = txt_classesPath.Text.Replace("\"", "");
             if(_classPath != "" && _classPath == txt_classesPath.Text)
             {
-                Program.classSelecteds = new List<int>();
+                //Program.classSelecteds = new List<int>();
                 TGMTregistry.GetInstance().SaveValue("classSelecteds", "");
             }
 
@@ -187,7 +196,7 @@ namespace Yololytic
                     if(classSelecteds != "")
                     {
                         List<string> selectedIndices = new List<string>(classSelecteds.Split(','));
-                        Program.classSelecteds = new List<int>();
+                        //Program.classSelecteds = new List<int>();
 
                         for(int i = 0; i < selectedIndices.Count; i++)
                         {
@@ -233,7 +242,7 @@ namespace Yololytic
 
         private void cb_class_SelectedIndexChanged(object sender, EventArgs e)
         {
-            Program.classSelecteds = cb_class.SelectedIndices;
+            //Program.classSelecteds = cb_class.SelectedIndices;
             TGMTregistry.GetInstance().SaveValue("classSelecteds", string.Join(",", Program.classSelecteds));
         }
 
@@ -263,25 +272,31 @@ namespace Yololytic
             if(!_inited)
                 return;
 
-            Program.selectClass = chk_selectClass.Checked;
-            cb_class.Enabled = Program.selectClass;
-            TGMTregistry.GetInstance().SaveValue("selectClass", Program.selectClass);
+            Program.enableFilterClass = chk_selectClass.Checked;
+            cb_class.Enabled = Program.enableFilterClass;
+            TGMTregistry.GetInstance().SaveValue("selectClass", Program.enableFilterClass);
         }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void chk_drawRect_CheckedChanged(object sender, EventArgs e)
         {
-            //if (Program.detector != null)
-            //    Program.detector.DrawRectangle = chk_drawRect.Checked;
-            TGMTregistry.GetInstance().SaveValue("chk_drawRect", chk_drawRect.Checked);
+            if(!_inited)
+                return;
+
+            Program.drawRect = chk_drawRect.Checked;
+            TGMTregistry.GetInstance().SaveValue("drawRect", Program.drawRect);
         }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void chk_drawText_CheckedChanged(object sender, EventArgs e)
         {
-            TGMTregistry.GetInstance().SaveValue("chk_drawText", chk_drawText.Checked);
+            if(!_inited)
+                return;
+
+            Program.drawText = chk_drawText.Checked;
+            TGMTregistry.GetInstance().SaveValue("drawText", Program.drawText);
         }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -325,7 +340,9 @@ namespace Yololytic
         {
             if(!_inited)
                 return;
-            TGMTregistry.GetInstance().SaveValue("txt_inputWidth", txt_inputWidth.Text);
+
+            Program.inputWidth = int.Parse(txt_inputWidth.Text);
+            TGMTregistry.GetInstance().SaveValue("inputWidth", Program.inputWidth);
         }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -334,7 +351,9 @@ namespace Yololytic
         {
             if(!_inited)
                 return;
-            TGMTregistry.GetInstance().SaveValue("txt_inputHeight", txt_inputHeight.Text);
+
+            Program.inputHeight = int.Parse(txt_inputHeight.Text);
+            TGMTregistry.GetInstance().SaveValue("inputHeight", Program.inputHeight);
         }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////

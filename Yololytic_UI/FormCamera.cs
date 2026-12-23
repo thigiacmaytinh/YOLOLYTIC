@@ -404,7 +404,7 @@ namespace Yololytic
                 index++;
             }
 
-            Util.DrawObject(frame, predicted.boxes);
+            Util.DrawObject(frame, predicted.boxes, Program.drawRect, Program.drawText);
 
             try
             {

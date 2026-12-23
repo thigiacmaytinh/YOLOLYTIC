@@ -76,6 +76,8 @@ namespace Yololytic
                 return;
             if (!File.Exists(txt_imagePath.Text))
                 return;
+            if(workerPredict.IsBusy)
+                return;
 
             listView1.Items.Clear();
             circle1.Visible = true;
@@ -139,14 +141,14 @@ namespace Yololytic
             {
                 Box box = predicted.boxes[i];
 
-                if(Program.selectClass && !Program.classSelecteds.Contains(box.classID))
+                if(Program.enableFilterClass && !Program.classSelecteds.Contains(box.classID))
                     continue;
 
                 ListViewItem item = new ListViewItem((i + 1).ToString());
                 item.SubItems.Add(box.classID.ToString());
                 item.SubItems.Add(box.className);
                 item.SubItems.Add($"{box.rect.Width}x{box.rect.Height}");
-                item.SubItems.Add(box.score.ToString());
+                item.SubItems.Add(box.score.ToString("0.00"));
 
                 listView1.Items.Add(item);
             }
@@ -154,7 +156,7 @@ namespace Yololytic
 
             if(predicted.bitmap != null)
             {
-                Util.DrawObject(predicted.bitmap, predicted.boxes);
+                Util.DrawObject(predicted.bitmap, predicted.boxes, Program.drawRect, Program.drawText);
                 pictureBox1.Image = predicted.bitmap;
             }
 

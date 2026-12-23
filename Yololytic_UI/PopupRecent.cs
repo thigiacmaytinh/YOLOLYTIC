@@ -16,6 +16,7 @@ namespace Yololytic
     {
         static PopupRecent m_instance;
         string selected = "";
+        string _controlName = "";
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -44,6 +45,7 @@ namespace Yololytic
 
         public string Choose(string controlName)
         {
+            _controlName = controlName;
             selected = string.Empty;
 
             listView1.Items.Clear();
@@ -99,7 +101,7 @@ namespace Yololytic
                 streams.Add(listView1.Items[i].SubItems[1].Text);
             }
             string text = string.Join(";", streams);
-            TGMTregistry.GetInstance().SaveValue("streams", text);
+            TGMTregistry.GetInstance().SaveValue(_controlName + "_recent", text);
         }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////

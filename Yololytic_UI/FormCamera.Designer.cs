@@ -73,7 +73,7 @@ namespace Yololytic
             // lbl_resolution
             // 
             this.lbl_resolution.AutoSize = true;
-            this.lbl_resolution.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.lbl_resolution.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lbl_resolution.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(66)))), ((int)(((byte)(139)))));
             this.lbl_resolution.Location = new System.Drawing.Point(13, 51);
             this.lbl_resolution.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
@@ -138,7 +138,7 @@ namespace Yololytic
             this.txt_camera.BackColor = System.Drawing.Color.Transparent;
             this.txt_camera.BackgroundColor = System.Drawing.Color.White;
             this.txt_camera.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(133)))), ((int)(((byte)(200)))));
-            this.txt_camera.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txt_camera.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txt_camera.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txt_camera.Location = new System.Drawing.Point(168, 17);
             this.txt_camera.Name = "txt_camera";
@@ -151,7 +151,7 @@ namespace Yololytic
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(66)))), ((int)(((byte)(139)))));
             this.label3.Location = new System.Drawing.Point(9, 22);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);

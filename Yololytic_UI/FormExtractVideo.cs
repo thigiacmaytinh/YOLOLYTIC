@@ -4,6 +4,7 @@ using OpenCV;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Collections.Concurrent;
 using System.Data;
 using System.Diagnostics;
 using System.Drawing;
@@ -18,6 +19,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using TGMT;
 using TGMTcs;
+using static Yololytic.Const;
 
 
 
@@ -27,39 +29,34 @@ namespace Yololytic
     {
         static FormExtractVideo m_instance;
 
-
         bool m_formClosed = false;
-
         public bool m_isBusy = false;
-        bool m_isConnecting = false;
-
-        private readonly object _bitmapLock = new object();
-
-
-        //int m_index = 0;
 
         string m_outputDir = "";
         int m_totalFrame = 0;
         string m_fileName = "";
 
-
-        object m_lock = new object();
-
         Dictionary<int, Color> m_colors = new Dictionary<int, Color>();
 
-        int _maxImageWidth = 0;
+        int _minImageWidth = 0;
+        int _resizeImageWidth = 0;
 
-        long m_frameCount = 0;
+        long _frameIndex = 0;
 
         int frameSkip = 0;
         
-        int m_frameSkip;
         bool m_overwrite = false;
         bool _inited = false;
 
-        int _skipFrame = 10;
+        int _frameStep = 1;
+        string _extractMode = ExtractModes.FrameAndLabel;
+        DateTime _lastUpdate = DateTime.Now;
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        readonly ConcurrentQueue<ListViewItem> _pendingListItems = new ConcurrentQueue<ListViewItem>();
+        readonly System.Windows.Forms.Timer _timerFlush = new System.Windows.Forms.Timer();
+        const int _maxListFlushPerTick = 200;
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         public FormExtractVideo()
         {
@@ -69,10 +66,16 @@ namespace Yololytic
             this.TopLevel = false;
             this.Dock = DockStyle.Fill;
             this.FormBorderStyle = FormBorderStyle.None;
+            this.DoubleBuffered = true;
+
+            TGMTform.SetDoubleBuffer(listView1);
+
+            _timerFlush.Interval = 150;
+            _timerFlush.Tick += TimerFlush_Tick;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
+
         public static FormExtractVideo GetInstance()
         {
             if (m_instance == null)
@@ -80,30 +83,39 @@ namespace Yololytic
             return m_instance;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void FormExtract_Load(object sender, EventArgs e)
         {
-            txt_inputVideo.Text = TGMTregistry.GetInstance().ReadString("inputVideo2");
+            txt_inputVideo.Text = TGMTregistry.GetInstance().ReadString(this.Name + "txt_inputVideo");
             m_outputDir = TGMTutil.CorrectPath(TGMTregistry.GetInstance().ReadString("outputDir"));
             txt_output.Text = m_outputDir;
 
-            _maxImageWidth = TGMTregistry.GetInstance().ReadInt("minArea", _maxImageWidth);
-            txt_maxImageWidth.Text = _maxImageWidth.ToString();
+            _minImageWidth = TGMTregistry.GetInstance().ReadInt("minArea", _minImageWidth);
+            txt_resizeImageWidth.Text = _minImageWidth.ToString();
 
             m_overwrite = chk_overWrite.Checked = TGMTregistry.GetInstance().ReadBool("chk_overWrite", m_overwrite);
-            txt_startFrame.Text = TGMTregistry.GetInstance().ReadString("txt_startFrame", "1");
+            _frameIndex = TGMTregistry.GetInstance().ReadInt(this.Name +  "frameIndex", 0);
+            txt_frameIndex.Text = _frameIndex.ToString();
 
-            _skipFrame = TGMTregistry.GetInstance().ReadInt("txt_skipFrame", _skipFrame);
-            txt_skipFrame.Text = _skipFrame.ToString();
+            _frameStep = TGMTregistry.GetInstance().ReadInt(this.Name + "frameStep", _frameStep);
+            txt_skipFrame.Text = _frameStep.ToString();
 
+            _extractMode = TGMTregistry.GetInstance().ReadString(this.Name + "extractMode", _extractMode);
+            if(_extractMode == ExtractModes.FrameOnly)
+            {
+                rd_extractOnly.Checked = true;
+            }
+            else
+            {
+                rd_frameAndLabel.Checked = true;
+            }
             
-            TGMTform.SetDoubleBuffer(listView1);
 
             _inited = true;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void FormExtract_SizeChanged(object sender, EventArgs e)
         {
@@ -111,7 +123,7 @@ namespace Yololytic
             pictureBox1.Height = pnCamera1.Height;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         public void OnFormSelected(bool selected)
         {
@@ -125,13 +137,13 @@ namespace Yololytic
             }
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void btn_start_Click(object sender, EventArgs e)
         {
-            if (btn_start.Text == "Start")
+            if(btn_start.Text == "Start")
             {
-                if (txt_output.Text == "")
+                if(txt_output.Text == "")
                 {
                     MessageBox.Show("Output folder is empty");
                     return;
@@ -139,29 +151,34 @@ namespace Yololytic
 
                 string outputDir = TGMTutil.CorrectPath(txt_output.Text) + Path.GetFileNameWithoutExtension(txt_inputVideo.Text);
                 Directory.CreateDirectory(outputDir);
-                
 
                 listView1.Items.Clear();
-                m_frameCount = long.Parse(txt_startFrame.Text);
-                FFMPEG.PlayVideoAsync(txt_inputVideo.Text, m_frameCount, _skipFrame);
+                while(_pendingListItems.TryDequeue(out _)) { }
 
+                _frameIndex = long.Parse(txt_frameIndex.Text);
+                FFMPEG.PlayVideoAsync(txt_inputVideo.Text, _frameIndex, _frameStep);
+
+                _timerFlush.Start();
                 m_formClosed = false;
-                btn_start.Text = "Stop";                
+                btn_start.Text = "Stop";
             }
             else
             {
                 FFMPEG.StopVideo();
-
-                circle1.Visible = false;
+                _timerFlush.Stop();
+                FlushPendingListItems();
                 btn_start.Text = "Start";
             }
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
+
         private void txt_inputVideo_TextChanged(object sender, EventArgs e)
         {
-            TGMTregistry.GetInstance().SaveValue("inputVideo2", txt_inputVideo.Text);
+            _frameIndex = 0;
+            txt_frameIndex.Text = "0";
+            txt_inputVideo.Text = txt_inputVideo.Text.Replace("\"", "");
+            TGMTregistry.GetInstance().SaveValue(this.Name + "txt_inputVideo", txt_inputVideo.Text);
 
             if (!File.Exists(txt_inputVideo.Text))
                 return;
@@ -174,7 +191,7 @@ namespace Yololytic
             pictureBox1.Image = FFMPEG.ReadFrame(txt_inputVideo.Text, 0);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void chk_overWrite_CheckedChanged(object sender, EventArgs e)
         {
@@ -182,16 +199,20 @@ namespace Yololytic
             TGMTregistry.GetInstance().SaveValue("chk_overWrite", chk_overWrite.Checked);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-        private void txt_startFrame_TextChanged(object sender, EventArgs e)
+        private void txt_frameIndex_TextChanged(object sender, EventArgs e)
         {
             if(!_inited)
                 return;
-            TGMTregistry.GetInstance().SaveValue("txt_startFrame", txt_startFrame.Text);
+
+            _frameIndex = long.Parse(txt_frameIndex.Text);
+            TGMTregistry.GetInstance().SaveValue(this.Name + "frameIndex", _frameIndex);
+
+            pictureBox1.Image = FFMPEG.ReadFrame(txt_inputVideo.Text, _frameIndex);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void txt_output_TextChanged(object sender, EventArgs e)
         {
@@ -203,170 +224,185 @@ namespace Yololytic
             TGMTregistry.GetInstance().SaveValue("outputDir", txt_output.Text);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-        private void txt_skipFrame_TextChanged(object sender, EventArgs e)
+        private void txt_frameStep_TextChanged(object sender, EventArgs e)
         {
             if(!_inited) return;
 
-            _skipFrame = int.Parse(txt_skipFrame.Text);
-            TGMTregistry.GetInstance().SaveValue("txt_skipFrame", _skipFrame);
+            _frameStep = int.Parse(txt_skipFrame.Text);
+            TGMTregistry.GetInstance().SaveValue(this.Name + "frameStep", _frameStep);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void txt_maxImageWidth_TextChanged(object sender, EventArgs e)
         {
             if(!_inited) return;
 
-            _maxImageWidth = int.Parse(txt_maxImageWidth.Text);
-            TGMTregistry.GetInstance().SaveValue("maxImageWidth", _maxImageWidth);
+            _minImageWidth = int.Parse(txt_resizeImageWidth.Text);
+            TGMTregistry.GetInstance().SaveValue("maxImageWidth", _minImageWidth);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        private void rd_extractOnly_CheckedChanged(object sender, EventArgs e)
+        {
+            if(rd_extractOnly.Checked)
+            {
+                _extractMode = ExtractModes.FrameOnly;
+            }
+            else
+            {
+                _extractMode = ExtractModes.FrameAndLabel;
+            }
+
+            TGMTregistry.GetInstance().SaveValue(this.Name + "extractMode", _extractMode);
+        }
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void OnVideoFrame(Bitmap frame, bool isEndFrame, long frameIndex)
         {
-            if (frame == null)
+            if(frame == null)
             {
-                if (isEndFrame)
+                if(isEndFrame)
                 {
                     MessageBox.Show("Đã đọc hoàn tất", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    this.Invoke(new Action(() =>
+                    this.BeginInvoke(new Action(() =>
                     {
+                        _timerFlush.Stop();
+                        FlushPendingListItems(true);
                         btn_start.Text = "Start";
                     }));
 
-                    m_frameCount = 0;
+                    TGMTregistry.GetInstance().SaveValue(this.Name + "frameIndex", _frameIndex);
                 }
                 return;
             }
 
-            m_frameCount = frameIndex;
-
+            _frameIndex = frameIndex;
             Bitmap bmp = TGMTimage.FastClone(frame);
-            Bitmap bmpDisplay = TGMTimage.FastClone(frame);
 
-    
+            var elapsedMs = (DateTime.Now - _lastUpdate).TotalMilliseconds;
+            bool shouldUpdate = elapsedMs > 500;
+
+            if(shouldUpdate)
+            {
+                Bitmap bmpDisplay = TGMTimage.FastClone(frame);
+                this.BeginInvoke(new Action(() =>
+                {
+                    _lastUpdate = DateTime.Now;
+                    bmpDisplay = TGMTimage.ResizeBitmapByWidth(bmpDisplay, pictureBox1.Width);
+                    pictureBox1.Image = bmpDisplay;
+                    pictureBox1.Invalidate();
+                    txt_frameIndex.Text = frameIndex.ToString();
+                }));
+            }
+
+            string outFilePath = GenFilePath(m_outputDir);
+
+            int numObject = 0;
+            List<Box> boxes = null;
+
+            if(_extractMode == ExtractModes.FrameAndLabel)
+            {
+                Predicted predicted = EngineMgr.GetInstance().Detect(bmp);
+                boxes = predicted.boxes;
+                numObject = boxes.Count;
+            }
 
             Task.Run(() =>
             {
-                TGMTthread.BeginInvokeSafe(this, () =>
+                try
                 {
-                    if(pictureBox1.Image != null)
-                        pictureBox1.Image.Dispose();
-                    pictureBox1.Image = bmpDisplay;
-
-                    lbl_count.Text = frameIndex.ToString() + "/" + m_totalFrame.ToString();
-                    circle1.Next();
-                });
+                    Save(bmp, outFilePath, boxes);
+                }
+                finally
+                {
+                    bmp.Dispose();
+                }
             });
-            
-            string outFilePath = GenFilePath(m_outputDir);
-            Task.Run(() => { Detect(bmp, outFilePath, frameIndex); });
+
+            var item = new ListViewItem(frameIndex.ToString());
+            item.SubItems.Add(outFilePath);
+            item.SubItems.Add(numObject.ToString());
+            _pendingListItems.Enqueue(item);
+
+            Thread.Sleep(5);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-        Predicted Detect(Bitmap bmp, string outFilePath, long frameCount)
+        void Save(Bitmap bmp, string outImagePath, List<Box> boxes)
         {
-            if (bmp == null)
-            {
-                return null;
-            }
-            if (m_formClosed)
-                return null;
-
-            Predicted result = EngineMgr.GetInstance().Detect(bmp);
-
-
             int numObject = 0;
-
-            if (result != null && result.boxes != null)
-            {
-                numObject = result.boxes.Count;
-            }
-
+            
+            if(boxes != null)
+                numObject = boxes.Count;
+                
 
             List<string> content = new List<string>();
-            for (int i = 0; i < numObject; i++)
+            for(int i = 0; i < numObject; i++)
             {
-                Box box = result.boxes[i];
-                if( Program.selectClass && !Program.classSelecteds.Contains(box.classID))
+                Box box = boxes[i];
+                if(Program.enableFilterClass && !Program.classSelecteds.Contains(box.classID))
                     continue;
 
-                if(_maxImageWidth > 0)
+                if(_minImageWidth > 0)
                 {
                     int area = box.rect.Width * box.rect.Height;
-                    if (area < _maxImageWidth)
+                    if(area < _minImageWidth)
                         continue;
                 }
                 content.Add(GenRow(bmp.Width, bmp.Height, box));
             }
 
-            if(outFilePath != "")
+
+
+            bool isLabelFileExist = false;
+            string ext = Path.GetExtension(outImagePath);
+            string outTextPath = outImagePath.Replace(ext, ".txt");
+            if(File.Exists(outTextPath))
             {
-                bool fileExist = false;
-                if(File.Exists(outFilePath))
+                isLabelFileExist = true;
+                if(m_overwrite)
                 {
-                    fileExist = true;
-                    if (m_overwrite)
+                    File.Delete(outTextPath);
+                    isLabelFileExist = false;
+                }
+            }
+            if(!isLabelFileExist)
+                File.WriteAllLines(outTextPath, content.ToArray());
+
+
+
+
+            bool isImageFileExist = false;
+            if(File.Exists(outImagePath))
+            {
+                isImageFileExist = true;
+                if(m_overwrite)
+                {
+                    File.Delete(outImagePath);
+                    isImageFileExist = false;
+                }
+            }
+
+            if(!isImageFileExist)
+            {
+                if(_resizeImageWidth > 0)
+                {
+                    if(bmp.Width > _resizeImageWidth)
                     {
-                        File.Delete(outFilePath);
-                        fileExist = false;
+                        bmp = TGMTimage.ResizeBitmapByWidth(bmp, _resizeImageWidth);
                     }
                 }
-
-                if(!fileExist)
-                {
-                    if(_maxImageWidth > 0)
-                    {
-                        if (bmp.Width > _maxImageWidth)
-                        {
-                            bmp = TGMTimage.ResizeBitmapByWidth(bmp, _maxImageWidth);
-                        }
-                    }
-                    bmp.Save(outFilePath, ImageFormat.Jpeg);
-                }                    
-
-
-                fileExist = false;
-                string outTextPath = outFilePath.Replace(".jpg", ".txt");
-                if (File.Exists(outTextPath))
-                {
-                    fileExist = true;
-                    if (m_overwrite)
-                    {
-                        File.Delete(outTextPath);
-                        fileExist = false;
-                    }                        
-                }
-                if (!fileExist)
-                    File.WriteAllLines(outTextPath, content.ToArray());
+                bmp.Save(outImagePath, ImageFormat.Jpeg);
             }
-
-
-            try
-            {
-                TGMTthread.BeginInvokeSafe(this, () =>
-                {
-                    ListViewItem item = new ListViewItem(frameCount.ToString());
-                    item.SubItems.Add(outFilePath);
-                    item.SubItems.Add(numObject.ToString());
-
-                    listView1.Items.Add(item);
-                    listView1.EnsureVisible(listView1.Items.Count - 1);
-                });
-            }
-            catch (Exception ex)
-            {
-            }
-            
-
-            return result;            
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void FormExtract_FormClosing(object sender, FormClosingEventArgs e)
         {
@@ -374,7 +410,7 @@ namespace Yololytic
             m_formClosed = true;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         string GenRow(double width, double height, Box box)
         {
@@ -388,37 +424,48 @@ namespace Yololytic
             return box.classID + " " + cx + " " + cy + " " + w + " " + h;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         public string GenFilePath(string saveDir)
         {
             string dirName = Path.GetFileNameWithoutExtension(m_fileName);
             string filePath = saveDir + dirName + "\\" + m_fileName + "_";
-            filePath += String.Format("{0:00000}", m_frameCount)  + ".jpg";
+            filePath += String.Format("{0:00000}", _frameIndex)  + ".jpg";
             return filePath;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-        Color GetColor(int classID)
+        private void TimerFlush_Tick(object sender, EventArgs e)
         {
-            if (m_colors.ContainsKey(classID))
-                return m_colors[classID];
-
-            m_colors[classID] = TGMTdraw.GenerateRandomColor();
-            return m_colors[classID];
+            FlushPendingListItems(false);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
-                
-        void NextCircleFrame()
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        private void FlushPendingListItems(bool flushAll = false)
         {
-            TGMTthread.BeginInvokeSafe(this, () =>
+            if(listView1.IsDisposed || !listView1.IsHandleCreated)
+                return;
+
+            if(!flushAll && _pendingListItems.IsEmpty)
+                return;
+
+            listView1.BeginUpdate();
+
+            int added = 0;
+            int maxToAdd = flushAll ? int.MaxValue : _maxListFlushPerTick;
+
+            while(added < maxToAdd && _pendingListItems.TryDequeue(out ListViewItem item))
             {
-                circleFrame.Next();
-            });
+                listView1.Items.Add(item);
+                added++;
+            }
+
+            if(listView1.Items.Count > 0)
+                listView1.EnsureVisible(listView1.Items.Count - 1);
+
+            listView1.EndUpdate();
         }
-
-
     }
 }

@@ -35,18 +35,17 @@ namespace Yololytic
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.rd_extract = new System.Windows.Forms.RadioButton();
             this.rd_draw = new System.Windows.Forms.RadioButton();
-            this.lbl_count = new System.Windows.Forms.Label();
-            this.txt_inputWidth = new System.Windows.Forms.NumericUpDown();
-            this.label4 = new System.Windows.Forms.Label();
             this.listView1 = new System.Windows.Forms.ListView();
             this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader8 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.menu1 = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.btn_openFolder = new System.Windows.Forms.ToolStripMenuItem();
             this.btn_copyImage = new System.Windows.Forms.ToolStripMenuItem();
+            this.btn_openFolder = new System.Windows.Forms.ToolStripMenuItem();
             this.btn_copyImgPath = new System.Windows.Forms.ToolStripMenuItem();
+            this.btn_delete = new System.Windows.Forms.ToolStripMenuItem();
             this.label3 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.rd_crop = new System.Windows.Forms.RadioButton();
             this.chk_outputFolder = new System.Windows.Forms.CheckBox();
             this.txt_outputFolder = new TGMTcontrols.BrowseDir();
             this.txt_inputFolder = new TGMTcontrols.BrowseDir();
@@ -61,7 +60,7 @@ namespace Yololytic
             this.columnHeader6 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader7 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            ((System.ComponentModel.ISupportInitialize)(this.txt_inputWidth)).BeginInit();
+            this.panelPicture = new System.Windows.Forms.Panel();
             this.menu1.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
@@ -69,6 +68,7 @@ namespace Yololytic
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.panelPicture.SuspendLayout();
             this.SuspendLayout();
             // 
             // columnHeader3
@@ -83,13 +83,14 @@ namespace Yololytic
             // rd_extract
             // 
             this.rd_extract.AutoSize = true;
+            this.rd_extract.Enabled = false;
             this.rd_extract.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.rd_extract.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(66)))), ((int)(((byte)(139)))));
-            this.rd_extract.Location = new System.Drawing.Point(793, 52);
+            this.rd_extract.Location = new System.Drawing.Point(787, 52);
             this.rd_extract.Name = "rd_extract";
-            this.rd_extract.Size = new System.Drawing.Size(140, 21);
+            this.rd_extract.Size = new System.Drawing.Size(103, 21);
             this.rd_extract.TabIndex = 20;
-            this.rd_extract.Text = "Extract annotation";
+            this.rd_extract.Text = "Extract label";
             this.rd_extract.UseVisualStyleBackColor = true;
             this.rd_extract.CheckedChanged += new System.EventHandler(this.rd_extract_CheckedChanged);
             // 
@@ -97,6 +98,7 @@ namespace Yololytic
             // 
             this.rd_draw.AutoSize = true;
             this.rd_draw.Checked = true;
+            this.rd_draw.Enabled = false;
             this.rd_draw.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.rd_draw.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(66)))), ((int)(((byte)(139)))));
             this.rd_draw.Location = new System.Drawing.Point(680, 52);
@@ -107,51 +109,6 @@ namespace Yololytic
             this.rd_draw.Text = "Draw frame";
             this.rd_draw.UseVisualStyleBackColor = true;
             this.rd_draw.CheckedChanged += new System.EventHandler(this.rd_draw_CheckedChanged);
-            // 
-            // lbl_count
-            // 
-            this.lbl_count.AutoSize = true;
-            this.lbl_count.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lbl_count.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(66)))), ((int)(((byte)(139)))));
-            this.lbl_count.Location = new System.Drawing.Point(981, 23);
-            this.lbl_count.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lbl_count.Name = "lbl_count";
-            this.lbl_count.Size = new System.Drawing.Size(47, 19);
-            this.lbl_count.TabIndex = 18;
-            this.lbl_count.Text = "Count";
-            this.lbl_count.Visible = false;
-            // 
-            // txt_inputWidth
-            // 
-            this.txt_inputWidth.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txt_inputWidth.Location = new System.Drawing.Point(915, 21);
-            this.txt_inputWidth.Maximum = new decimal(new int[] {
-            8,
-            0,
-            0,
-            0});
-            this.txt_inputWidth.Name = "txt_inputWidth";
-            this.txt_inputWidth.Size = new System.Drawing.Size(52, 25);
-            this.txt_inputWidth.TabIndex = 16;
-            this.txt_inputWidth.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.txt_inputWidth.Visible = false;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(66)))), ((int)(((byte)(139)))));
-            this.label4.Location = new System.Drawing.Point(827, 24);
-            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(83, 19);
-            this.label4.TabIndex = 15;
-            this.label4.Text = "Num thread";
-            this.label4.Visible = false;
             // 
             // listView1
             // 
@@ -174,6 +131,7 @@ namespace Yololytic
             this.listView1.UseCompatibleStateImageBehavior = false;
             this.listView1.View = System.Windows.Forms.View.Details;
             this.listView1.SelectedIndexChanged += new System.EventHandler(this.listView1_SelectedIndexChanged);
+            this.listView1.KeyDown += new System.Windows.Forms.KeyEventHandler(this.listView1_KeyDown);
             this.listView1.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.listView1_MouseDoubleClick);
             // 
             // columnHeader2
@@ -190,35 +148,45 @@ namespace Yololytic
             this.menu1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.menu1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menu1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.btn_openFolder,
             this.btn_copyImage,
-            this.btn_copyImgPath});
+            this.btn_openFolder,
+            this.btn_copyImgPath,
+            this.btn_delete});
             this.menu1.Name = "_ctxtMnu";
-            this.menu1.Size = new System.Drawing.Size(170, 82);
-            // 
-            // btn_openFolder
-            // 
-            this.btn_openFolder.Image = global::Yololytic.Properties.Resources.folder_open_icon_32;
-            this.btn_openFolder.Name = "btn_openFolder";
-            this.btn_openFolder.Size = new System.Drawing.Size(169, 26);
-            this.btn_openFolder.Text = "Open folder";
-            this.btn_openFolder.Click += new System.EventHandler(this.btn_openFolder_Click);
+            this.menu1.Size = new System.Drawing.Size(185, 130);
             // 
             // btn_copyImage
             // 
             this.btn_copyImage.Image = global::Yololytic.Properties.Resources.double_select_16;
             this.btn_copyImage.Name = "btn_copyImage";
-            this.btn_copyImage.Size = new System.Drawing.Size(169, 26);
+            this.btn_copyImage.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.C)));
+            this.btn_copyImage.Size = new System.Drawing.Size(184, 26);
             this.btn_copyImage.Text = "Copy image";
             this.btn_copyImage.Click += new System.EventHandler(this.btn_copyImage_Click);
+            // 
+            // btn_openFolder
+            // 
+            this.btn_openFolder.Image = global::Yololytic.Properties.Resources.folder_open_icon_32;
+            this.btn_openFolder.Name = "btn_openFolder";
+            this.btn_openFolder.Size = new System.Drawing.Size(184, 26);
+            this.btn_openFolder.Text = "Open folder";
+            this.btn_openFolder.Click += new System.EventHandler(this.btn_openFolder_Click);
             // 
             // btn_copyImgPath
             // 
             this.btn_copyImgPath.Image = global::Yololytic.Properties.Resources.copy16;
             this.btn_copyImgPath.Name = "btn_copyImgPath";
-            this.btn_copyImgPath.Size = new System.Drawing.Size(169, 26);
+            this.btn_copyImgPath.Size = new System.Drawing.Size(184, 26);
             this.btn_copyImgPath.Text = "Copy image path";
             this.btn_copyImgPath.Click += new System.EventHandler(this.btn_copyImgPath_Click);
+            // 
+            // btn_delete
+            // 
+            this.btn_delete.Image = global::Yololytic.Properties.Resources.close_red_32;
+            this.btn_delete.Name = "btn_delete";
+            this.btn_delete.Size = new System.Drawing.Size(184, 26);
+            this.btn_delete.Text = "Delete image";
+            this.btn_delete.Click += new System.EventHandler(this.btn_delete_Click);
             // 
             // label3
             // 
@@ -235,14 +203,12 @@ namespace Yololytic
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(250)))));
+            this.panel1.Controls.Add(this.rd_crop);
             this.panel1.Controls.Add(this.chk_outputFolder);
             this.panel1.Controls.Add(this.txt_outputFolder);
             this.panel1.Controls.Add(this.txt_inputFolder);
             this.panel1.Controls.Add(this.rd_extract);
             this.panel1.Controls.Add(this.rd_draw);
-            this.panel1.Controls.Add(this.lbl_count);
-            this.panel1.Controls.Add(this.txt_inputWidth);
-            this.panel1.Controls.Add(this.label4);
             this.panel1.Controls.Add(this.circle1);
             this.panel1.Controls.Add(this.btn_detect);
             this.panel1.Controls.Add(this.label3);
@@ -251,6 +217,20 @@ namespace Yololytic
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1034, 87);
             this.panel1.TabIndex = 41;
+            // 
+            // rd_crop
+            // 
+            this.rd_crop.AutoSize = true;
+            this.rd_crop.Enabled = false;
+            this.rd_crop.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.rd_crop.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(66)))), ((int)(((byte)(139)))));
+            this.rd_crop.Location = new System.Drawing.Point(902, 52);
+            this.rd_crop.Name = "rd_crop";
+            this.rd_crop.Size = new System.Drawing.Size(98, 21);
+            this.rd_crop.TabIndex = 25;
+            this.rd_crop.Text = "Crop image";
+            this.rd_crop.UseVisualStyleBackColor = true;
+            this.rd_crop.CheckedChanged += new System.EventHandler(this.rd_crop_CheckedChanged);
             // 
             // chk_outputFolder
             // 
@@ -324,12 +304,25 @@ namespace Yololytic
             this.btn_detect.Inactive2 = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(167)))), ((int)(((byte)(188)))));
             this.btn_detect.Location = new System.Drawing.Point(675, 7);
             this.btn_detect.Name = "btn_detect";
+            this.btn_detect.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            // 
+            // 
+            // 
+            this.btn_detect.ProcessingBar.Location = new System.Drawing.Point(0, 0);
+            this.btn_detect.ProcessingBar.Name = "";
+            this.btn_detect.ProcessingBar.TabIndex = 0;
+            this.btn_detect.ProcessingBar.TabStop = false;
+            this.btn_detect.ProcessingBar.Visible = false;
+            this.btn_detect.ProgressBarMargin = new System.Windows.Forms.Padding(4, 0, 4, 4);
             this.btn_detect.Radius = 6;
             this.btn_detect.Size = new System.Drawing.Size(98, 33);
             this.btn_detect.Stroke = 0;
             this.btn_detect.StrokeColor = System.Drawing.Color.Gray;
             this.btn_detect.TabIndex = 10;
             this.btn_detect.Text = "Start";
+            this.btn_detect.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btn_detect.ToolTipDelay = 600;
+            this.btn_detect.ToolTipText = "";
             this.btn_detect.Transparency = false;
             this.btn_detect.Click += new System.EventHandler(this.btn_detect_Click);
             // 
@@ -406,27 +399,35 @@ namespace Yololytic
             // pictureBox1
             // 
             this.pictureBox1.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox1.Location = new System.Drawing.Point(401, 87);
+            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(633, 463);
+            this.pictureBox1.Size = new System.Drawing.Size(322, 280);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 43;
             this.pictureBox1.TabStop = false;
+            // 
+            // panelPicture
+            // 
+            this.panelPicture.Controls.Add(this.pictureBox1);
+            this.panelPicture.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelPicture.Location = new System.Drawing.Point(401, 87);
+            this.panelPicture.Name = "panelPicture";
+            this.panelPicture.Size = new System.Drawing.Size(633, 463);
+            this.panelPicture.TabIndex = 45;
             // 
             // FormFolder
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1034, 550);
-            this.Controls.Add(this.pictureBox1);
+            this.Controls.Add(this.panelPicture);
             this.Controls.Add(this.splitContainer1);
             this.Controls.Add(this.panel1);
             this.Name = "FormFolder";
             this.Text = "FormFolder";
             this.Load += new System.EventHandler(this.FormFolder_Load);
             this.EnabledChanged += new System.EventHandler(this.FormFolder_EnabledChanged);
-            ((System.ComponentModel.ISupportInitialize)(this.txt_inputWidth)).EndInit();
+            this.SizeChanged += new System.EventHandler(this.FormFolder_SizeChanged);
             this.menu1.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
@@ -435,6 +436,7 @@ namespace Yololytic
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.panelPicture.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -445,9 +447,6 @@ namespace Yololytic
         private System.Windows.Forms.ColumnHeader columnHeader1;
         private System.Windows.Forms.RadioButton rd_extract;
         private System.Windows.Forms.RadioButton rd_draw;
-        private System.Windows.Forms.Label lbl_count;
-        private System.Windows.Forms.NumericUpDown txt_inputWidth;
-        private System.Windows.Forms.Label label4;
         private System.Windows.Forms.ListView listView1;
         private System.Windows.Forms.ColumnHeader columnHeader2;
         private ProcessingControl circle1;
@@ -471,5 +470,8 @@ namespace Yololytic
         private System.Windows.Forms.ToolStripMenuItem btn_copyImgPath;
         private System.Windows.Forms.ColumnHeader columnHeader8;
         private System.Windows.Forms.ToolStripMenuItem btn_openFolder;
+        private System.Windows.Forms.ToolStripMenuItem btn_delete;
+        private System.Windows.Forms.Panel panelPicture;
+        private System.Windows.Forms.RadioButton rd_crop;
     }
 }

@@ -116,7 +116,7 @@ namespace Yololytic
             this.txt_minScore.Button.Active2 = System.Drawing.Color.DeepSkyBlue;
             this.txt_minScore.Button.BackColor = System.Drawing.Color.Transparent;
             this.txt_minScore.Button.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.txt_minScore.Button.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.txt_minScore.Button.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.txt_minScore.Button.ForeColor = System.Drawing.Color.White;
             this.txt_minScore.Button.Icon = null;
             this.txt_minScore.Button.ImageLocation = new System.Drawing.Point(0, 0);
@@ -151,11 +151,11 @@ namespace Yololytic
             // chk_minScore
             // 
             this.chk_minScore.AutoSize = true;
-            this.chk_minScore.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.chk_minScore.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.chk_minScore.ForeColor = System.Drawing.Color.White;
             this.chk_minScore.Location = new System.Drawing.Point(327, 132);
             this.chk_minScore.Name = "chk_minScore";
-            this.chk_minScore.Size = new System.Drawing.Size(92, 24);
+            this.chk_minScore.Size = new System.Drawing.Size(88, 23);
             this.chk_minScore.TabIndex = 61;
             this.chk_minScore.Text = "Min score";
             this.chk_minScore.UseVisualStyleBackColor = true;
@@ -191,7 +191,7 @@ namespace Yololytic
             this.txt_inputHeight.Button.Active2 = System.Drawing.Color.DeepSkyBlue;
             this.txt_inputHeight.Button.BackColor = System.Drawing.Color.Transparent;
             this.txt_inputHeight.Button.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.txt_inputHeight.Button.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.txt_inputHeight.Button.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.txt_inputHeight.Button.ForeColor = System.Drawing.Color.White;
             this.txt_inputHeight.Button.Icon = null;
             this.txt_inputHeight.Button.ImageLocation = new System.Drawing.Point(0, 0);
@@ -235,7 +235,7 @@ namespace Yololytic
             this.txt_inputWidth.Button.Active2 = System.Drawing.Color.DeepSkyBlue;
             this.txt_inputWidth.Button.BackColor = System.Drawing.Color.Transparent;
             this.txt_inputWidth.Button.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.txt_inputWidth.Button.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.txt_inputWidth.Button.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.txt_inputWidth.Button.ForeColor = System.Drawing.Color.White;
             this.txt_inputWidth.Button.Icon = null;
             this.txt_inputWidth.Button.ImageLocation = new System.Drawing.Point(0, 0);
@@ -273,7 +273,7 @@ namespace Yololytic
             this.btn_recentClass.Active2 = System.Drawing.Color.DeepSkyBlue;
             this.btn_recentClass.BackColor = System.Drawing.Color.Transparent;
             this.btn_recentClass.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.btn_recentClass.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btn_recentClass.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btn_recentClass.ForeColor = System.Drawing.Color.White;
             this.btn_recentClass.Icon = global::Yololytic.Properties.Resources.history_32;
             this.btn_recentClass.ImageLocation = new System.Drawing.Point(0, 0);
@@ -296,7 +296,7 @@ namespace Yololytic
             this.btn_recentWeight.Active2 = System.Drawing.Color.DeepSkyBlue;
             this.btn_recentWeight.BackColor = System.Drawing.Color.Transparent;
             this.btn_recentWeight.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.btn_recentWeight.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btn_recentWeight.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btn_recentWeight.ForeColor = System.Drawing.Color.White;
             this.btn_recentWeight.Icon = global::Yololytic.Properties.Resources.history_32;
             this.btn_recentWeight.ImageLocation = new System.Drawing.Point(0, 0);
@@ -316,36 +316,36 @@ namespace Yololytic
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.label10.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.label10.ForeColor = System.Drawing.Color.White;
             this.label10.Location = new System.Drawing.Point(242, 95);
             this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(54, 20);
+            this.label10.Size = new System.Drawing.Size(50, 19);
             this.label10.TabIndex = 54;
             this.label10.Text = "Height";
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.label7.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.label7.ForeColor = System.Drawing.Color.White;
             this.label7.Location = new System.Drawing.Point(53, 95);
             this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(93, 20);
+            this.label7.Size = new System.Drawing.Size(86, 19);
             this.label7.TabIndex = 52;
             this.label7.Text = "Model width";
             // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.label6.ForeColor = System.Drawing.Color.White;
             this.label6.Location = new System.Drawing.Point(382, 93);
             this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(90, 20);
+            this.label6.Size = new System.Drawing.Size(84, 19);
             this.label6.TabIndex = 46;
             this.label6.Text = "Num engine";
             // 
@@ -367,7 +367,7 @@ namespace Yololytic
             this.cb_class.BackColor = System.Drawing.Color.Transparent;
             this.cb_class.BackgroundColor = System.Drawing.Color.White;
             this.cb_class.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(133)))), ((int)(((byte)(200)))));
-            this.cb_class.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.cb_class.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cb_class.ForeColor = System.Drawing.SystemColors.WindowText;
             this.cb_class.Location = new System.Drawing.Point(696, 127);
             this.cb_class.MultiSelect = true;
@@ -382,11 +382,11 @@ namespace Yololytic
             // chk_drawText
             // 
             this.chk_drawText.AutoSize = true;
-            this.chk_drawText.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.chk_drawText.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.chk_drawText.ForeColor = System.Drawing.Color.White;
             this.chk_drawText.Location = new System.Drawing.Point(204, 132);
             this.chk_drawText.Name = "chk_drawText";
-            this.chk_drawText.Size = new System.Drawing.Size(92, 24);
+            this.chk_drawText.Size = new System.Drawing.Size(87, 23);
             this.chk_drawText.TabIndex = 41;
             this.chk_drawText.Text = "Draw text";
             this.chk_drawText.UseVisualStyleBackColor = true;
@@ -395,11 +395,11 @@ namespace Yololytic
             // chk_drawRect
             // 
             this.chk_drawRect.AutoSize = true;
-            this.chk_drawRect.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.chk_drawRect.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.chk_drawRect.ForeColor = System.Drawing.Color.White;
             this.chk_drawRect.Location = new System.Drawing.Point(56, 132);
             this.chk_drawRect.Name = "chk_drawRect";
-            this.chk_drawRect.Size = new System.Drawing.Size(129, 24);
+            this.chk_drawRect.Size = new System.Drawing.Size(120, 23);
             this.chk_drawRect.TabIndex = 40;
             this.chk_drawRect.Text = "Draw rectangle";
             this.chk_drawRect.UseVisualStyleBackColor = true;
@@ -450,7 +450,7 @@ namespace Yololytic
             this.txt_classesPath.BackColor = System.Drawing.Color.Transparent;
             this.txt_classesPath.BackgroundColor = System.Drawing.Color.White;
             this.txt_classesPath.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(133)))), ((int)(((byte)(200)))));
-            this.txt_classesPath.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txt_classesPath.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txt_classesPath.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txt_classesPath.Location = new System.Drawing.Point(153, 53);
             this.txt_classesPath.Name = "txt_classesPath";
@@ -465,7 +465,7 @@ namespace Yololytic
             this.txt_weightPath.BackColor = System.Drawing.Color.Transparent;
             this.txt_weightPath.BackgroundColor = System.Drawing.Color.White;
             this.txt_weightPath.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(133)))), ((int)(((byte)(200)))));
-            this.txt_weightPath.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txt_weightPath.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txt_weightPath.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txt_weightPath.Location = new System.Drawing.Point(153, 18);
             this.txt_weightPath.Name = "txt_weightPath";
@@ -478,24 +478,24 @@ namespace Yololytic
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.label2.ForeColor = System.Drawing.Color.White;
             this.label2.Location = new System.Drawing.Point(62, 61);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(90, 20);
+            this.label2.Size = new System.Drawing.Size(85, 19);
             this.label2.TabIndex = 1;
             this.label2.Text = "Classes path";
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Location = new System.Drawing.Point(62, 23);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(90, 20);
+            this.label1.Size = new System.Drawing.Size(84, 19);
             this.label1.TabIndex = 0;
             this.label1.Text = "Weight path";
             // 
@@ -517,7 +517,7 @@ namespace Yololytic
             this.tabControl1.Location = new System.Drawing.Point(0, 169);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1041, 507);
+            this.tabControl1.Size = new System.Drawing.Size(1041, 477);
             this.tabControl1.TabIndex = 18;
             this.tabControl1.SelectedIndexChanged += new System.EventHandler(this.tabControl1_SelectedIndexChanged);
             // 
@@ -527,7 +527,7 @@ namespace Yololytic
             this.tabPage1.Location = new System.Drawing.Point(4, 26);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1033, 477);
+            this.tabPage1.Size = new System.Drawing.Size(1033, 447);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Image";
             // 
@@ -536,7 +536,7 @@ namespace Yololytic
             this.tabPage2.Location = new System.Drawing.Point(4, 26);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1033, 455);
+            this.tabPage2.Size = new System.Drawing.Size(1033, 477);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Folder";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -545,7 +545,7 @@ namespace Yololytic
             // 
             this.tabPage3.Location = new System.Drawing.Point(4, 26);
             this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Size = new System.Drawing.Size(1033, 455);
+            this.tabPage3.Size = new System.Drawing.Size(1033, 477);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "Webcam";
             this.tabPage3.UseVisualStyleBackColor = true;
@@ -554,7 +554,7 @@ namespace Yololytic
             // 
             this.tabPage4.Location = new System.Drawing.Point(4, 26);
             this.tabPage4.Name = "tabPage4";
-            this.tabPage4.Size = new System.Drawing.Size(1033, 455);
+            this.tabPage4.Size = new System.Drawing.Size(1033, 477);
             this.tabPage4.TabIndex = 3;
             this.tabPage4.Text = "Camera";
             this.tabPage4.UseVisualStyleBackColor = true;
@@ -564,7 +564,7 @@ namespace Yololytic
             this.tabPage5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(250)))));
             this.tabPage5.Location = new System.Drawing.Point(4, 26);
             this.tabPage5.Name = "tabPage5";
-            this.tabPage5.Size = new System.Drawing.Size(1033, 455);
+            this.tabPage5.Size = new System.Drawing.Size(1033, 477);
             this.tabPage5.TabIndex = 4;
             this.tabPage5.Text = "Video";
             // 
@@ -573,7 +573,7 @@ namespace Yololytic
             this.tabPage6.Location = new System.Drawing.Point(4, 26);
             this.tabPage6.Name = "tabPage6";
             this.tabPage6.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage6.Size = new System.Drawing.Size(1033, 455);
+            this.tabPage6.Size = new System.Drawing.Size(1033, 477);
             this.tabPage6.TabIndex = 5;
             this.tabPage6.Text = "Extract video";
             this.tabPage6.UseVisualStyleBackColor = true;
@@ -607,7 +607,7 @@ namespace Yololytic
             this.lblMessage.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMessage.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(66)))), ((int)(((byte)(139)))));
             this.lblMessage.Name = "lblMessage";
-            this.lblMessage.Size = new System.Drawing.Size(490, 25);
+            this.lblMessage.Size = new System.Drawing.Size(616, 25);
             this.lblMessage.Spring = true;
             this.lblMessage.Text = "Status";
             this.lblMessage.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -658,8 +658,8 @@ namespace Yololytic
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1041, 676);
-            this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.tabControl1);
+            this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);

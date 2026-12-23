@@ -56,14 +56,14 @@ namespace Yololytic
             this.columnHeader6,
             this.columnHeader5});
             this.listView1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.listView1.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.listView1.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.listView1.FullRowSelect = true;
             this.listView1.GridLines = true;
             this.listView1.HideSelection = false;
-            this.listView1.Location = new System.Drawing.Point(494, 72);
+            this.listView1.Location = new System.Drawing.Point(571, 72);
             this.listView1.MultiSelect = false;
             this.listView1.Name = "listView1";
-            this.listView1.Size = new System.Drawing.Size(461, 459);
+            this.listView1.Size = new System.Drawing.Size(384, 459);
             this.listView1.TabIndex = 35;
             this.listView1.UseCompatibleStateImageBehavior = false;
             this.listView1.View = System.Windows.Forms.View.Details;
@@ -75,8 +75,7 @@ namespace Yololytic
             // 
             // columnHeader4
             // 
-            this.columnHeader4.Text = "Class ID";
-            this.columnHeader4.Width = 80;
+            this.columnHeader4.Text = "Class";
             // 
             // columnHeader2
             // 
@@ -86,19 +85,18 @@ namespace Yololytic
             // columnHeader6
             // 
             this.columnHeader6.Text = "Size";
-            this.columnHeader6.Width = 100;
+            this.columnHeader6.Width = 80;
             // 
             // columnHeader5
             // 
             this.columnHeader5.Text = "Score";
-            this.columnHeader5.Width = 100;
             // 
             // pictureBox1
             // 
             this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBox1.Location = new System.Drawing.Point(0, 72);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(494, 459);
+            this.pictureBox1.Size = new System.Drawing.Size(571, 459);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 36;
             this.pictureBox1.TabStop = false;
@@ -160,7 +158,7 @@ namespace Yololytic
             this.txt_imagePath.BackColor = System.Drawing.Color.Transparent;
             this.txt_imagePath.BackgroundColor = System.Drawing.Color.White;
             this.txt_imagePath.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(133)))), ((int)(((byte)(200)))));
-            this.txt_imagePath.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txt_imagePath.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txt_imagePath.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txt_imagePath.Location = new System.Drawing.Point(106, 9);
             this.txt_imagePath.Name = "txt_imagePath";
@@ -173,12 +171,12 @@ namespace Yololytic
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(66)))), ((int)(((byte)(139)))));
             this.label3.Location = new System.Drawing.Point(19, 16);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(85, 20);
+            this.label3.Size = new System.Drawing.Size(79, 19);
             this.label3.TabIndex = 8;
             this.label3.Text = "Image path";
             // 

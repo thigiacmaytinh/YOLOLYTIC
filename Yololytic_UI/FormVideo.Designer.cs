@@ -31,10 +31,11 @@ namespace Yololytic
         private void InitializeComponent()
         {
             this.pnCamera1 = new System.Windows.Forms.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.txt_minArea = new TGMTcontrols.RoundedTextBox();
-            this.txt_skipFrame = new TGMTcontrols.RoundedTextBox();
-            this.txt_startFrame = new TGMTcontrols.RoundedTextBox();
+            this.txt_frameStep = new TGMTcontrols.RoundedTextBox();
+            this.txt_frameIndex = new TGMTcontrols.RoundedTextBox();
             this.label5 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -47,10 +48,9 @@ namespace Yololytic
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pnCamera1.SuspendLayout();
-            this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnCamera1
@@ -63,12 +63,22 @@ namespace Yololytic
             this.pnCamera1.Size = new System.Drawing.Size(738, 380);
             this.pnCamera1.TabIndex = 21;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.BackColor = System.Drawing.SystemColors.Highlight;
+            this.pictureBox1.Location = new System.Drawing.Point(1, 1);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(737, 313);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
+            // 
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(250)))));
             this.panel1.Controls.Add(this.txt_minArea);
-            this.panel1.Controls.Add(this.txt_skipFrame);
-            this.panel1.Controls.Add(this.txt_startFrame);
+            this.panel1.Controls.Add(this.txt_frameStep);
+            this.panel1.Controls.Add(this.txt_frameIndex);
             this.panel1.Controls.Add(this.label5);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.label2);
@@ -95,7 +105,7 @@ namespace Yololytic
             this.txt_minArea.Button.Active2 = System.Drawing.Color.DeepSkyBlue;
             this.txt_minArea.Button.BackColor = System.Drawing.Color.Transparent;
             this.txt_minArea.Button.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.txt_minArea.Button.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.txt_minArea.Button.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.txt_minArea.Button.ForeColor = System.Drawing.Color.White;
             this.txt_minArea.Button.Icon = null;
             this.txt_minArea.Button.ImageLocation = new System.Drawing.Point(0, 0);
@@ -127,93 +137,93 @@ namespace Yololytic
             this.txt_minArea.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.txt_minArea.TextChanged += new System.EventHandler(this.txt_minArea_TextChanged);
             // 
-            // txt_skipFrame
+            // txt_frameStep
             // 
-            this.txt_skipFrame.BackColor = System.Drawing.Color.Transparent;
-            this.txt_skipFrame.BackgroundColor = System.Drawing.Color.White;
-            this.txt_skipFrame.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(133)))), ((int)(((byte)(200)))));
-            // 
-            // 
-            // 
-            this.txt_skipFrame.Button.Active1 = System.Drawing.Color.DodgerBlue;
-            this.txt_skipFrame.Button.Active2 = System.Drawing.Color.DeepSkyBlue;
-            this.txt_skipFrame.Button.BackColor = System.Drawing.Color.Transparent;
-            this.txt_skipFrame.Button.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.txt_skipFrame.Button.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.txt_skipFrame.Button.ForeColor = System.Drawing.Color.White;
-            this.txt_skipFrame.Button.Icon = null;
-            this.txt_skipFrame.Button.ImageLocation = new System.Drawing.Point(0, 0);
-            this.txt_skipFrame.Button.ImageSize = new System.Drawing.Size(22, 22);
-            this.txt_skipFrame.Button.Inactive1 = System.Drawing.Color.DeepSkyBlue;
-            this.txt_skipFrame.Button.Inactive2 = System.Drawing.Color.DodgerBlue;
-            this.txt_skipFrame.Button.Location = new System.Drawing.Point(0, 0);
-            this.txt_skipFrame.Button.Name = "";
-            this.txt_skipFrame.Button.Radius = 0;
-            this.txt_skipFrame.Button.Size = new System.Drawing.Size(110, 30);
-            this.txt_skipFrame.Button.Stroke = 0;
-            this.txt_skipFrame.Button.StrokeColor = System.Drawing.Color.Gray;
-            this.txt_skipFrame.Button.TabIndex = 1;
-            this.txt_skipFrame.Button.TabStop = false;
-            this.txt_skipFrame.Button.Transparency = false;
-            this.txt_skipFrame.Button.Visible = false;
-            this.txt_skipFrame.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txt_skipFrame.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.txt_skipFrame.Location = new System.Drawing.Point(306, 53);
-            this.txt_skipFrame.Multiline = false;
-            this.txt_skipFrame.Name = "txt_skipFrame";
-            this.txt_skipFrame.NumberOnly = true;
-            this.txt_skipFrame.Padding = new System.Windows.Forms.Padding(5);
-            this.txt_skipFrame.Radius = 4;
-            this.txt_skipFrame.Size = new System.Drawing.Size(96, 30);
-            this.txt_skipFrame.TabIndex = 30;
-            this.txt_skipFrame.TabStop = false;
-            this.txt_skipFrame.Text = "0";
-            this.txt_skipFrame.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.txt_skipFrame.TextChanged += new System.EventHandler(this.txt_skipFrame_TextChanged);
-            // 
-            // txt_startFrame
-            // 
-            this.txt_startFrame.BackColor = System.Drawing.Color.Transparent;
-            this.txt_startFrame.BackgroundColor = System.Drawing.Color.White;
-            this.txt_startFrame.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(133)))), ((int)(((byte)(200)))));
+            this.txt_frameStep.BackColor = System.Drawing.Color.Transparent;
+            this.txt_frameStep.BackgroundColor = System.Drawing.Color.White;
+            this.txt_frameStep.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(133)))), ((int)(((byte)(200)))));
             // 
             // 
             // 
-            this.txt_startFrame.Button.Active1 = System.Drawing.Color.DodgerBlue;
-            this.txt_startFrame.Button.Active2 = System.Drawing.Color.DeepSkyBlue;
-            this.txt_startFrame.Button.BackColor = System.Drawing.Color.Transparent;
-            this.txt_startFrame.Button.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.txt_startFrame.Button.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.txt_startFrame.Button.ForeColor = System.Drawing.Color.White;
-            this.txt_startFrame.Button.Icon = null;
-            this.txt_startFrame.Button.ImageLocation = new System.Drawing.Point(0, 0);
-            this.txt_startFrame.Button.ImageSize = new System.Drawing.Size(22, 22);
-            this.txt_startFrame.Button.Inactive1 = System.Drawing.Color.DeepSkyBlue;
-            this.txt_startFrame.Button.Inactive2 = System.Drawing.Color.DodgerBlue;
-            this.txt_startFrame.Button.Location = new System.Drawing.Point(0, 0);
-            this.txt_startFrame.Button.Name = "";
-            this.txt_startFrame.Button.Radius = 0;
-            this.txt_startFrame.Button.Size = new System.Drawing.Size(110, 30);
-            this.txt_startFrame.Button.Stroke = 0;
-            this.txt_startFrame.Button.StrokeColor = System.Drawing.Color.Gray;
-            this.txt_startFrame.Button.TabIndex = 1;
-            this.txt_startFrame.Button.TabStop = false;
-            this.txt_startFrame.Button.Transparency = false;
-            this.txt_startFrame.Button.Visible = false;
-            this.txt_startFrame.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txt_startFrame.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.txt_startFrame.Location = new System.Drawing.Point(106, 53);
-            this.txt_startFrame.Multiline = false;
-            this.txt_startFrame.Name = "txt_startFrame";
-            this.txt_startFrame.NumberOnly = true;
-            this.txt_startFrame.Padding = new System.Windows.Forms.Padding(5);
-            this.txt_startFrame.Radius = 4;
-            this.txt_startFrame.Size = new System.Drawing.Size(96, 30);
-            this.txt_startFrame.TabIndex = 29;
-            this.txt_startFrame.TabStop = false;
-            this.txt_startFrame.Text = "0";
-            this.txt_startFrame.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.txt_startFrame.TextChanged += new System.EventHandler(this.txt_startFrame_TextChanged);
+            this.txt_frameStep.Button.Active1 = System.Drawing.Color.DodgerBlue;
+            this.txt_frameStep.Button.Active2 = System.Drawing.Color.DeepSkyBlue;
+            this.txt_frameStep.Button.BackColor = System.Drawing.Color.Transparent;
+            this.txt_frameStep.Button.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.txt_frameStep.Button.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.txt_frameStep.Button.ForeColor = System.Drawing.Color.White;
+            this.txt_frameStep.Button.Icon = null;
+            this.txt_frameStep.Button.ImageLocation = new System.Drawing.Point(0, 0);
+            this.txt_frameStep.Button.ImageSize = new System.Drawing.Size(22, 22);
+            this.txt_frameStep.Button.Inactive1 = System.Drawing.Color.DeepSkyBlue;
+            this.txt_frameStep.Button.Inactive2 = System.Drawing.Color.DodgerBlue;
+            this.txt_frameStep.Button.Location = new System.Drawing.Point(0, 0);
+            this.txt_frameStep.Button.Name = "";
+            this.txt_frameStep.Button.Radius = 0;
+            this.txt_frameStep.Button.Size = new System.Drawing.Size(110, 30);
+            this.txt_frameStep.Button.Stroke = 0;
+            this.txt_frameStep.Button.StrokeColor = System.Drawing.Color.Gray;
+            this.txt_frameStep.Button.TabIndex = 1;
+            this.txt_frameStep.Button.TabStop = false;
+            this.txt_frameStep.Button.Transparency = false;
+            this.txt_frameStep.Button.Visible = false;
+            this.txt_frameStep.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txt_frameStep.ForeColor = System.Drawing.SystemColors.WindowText;
+            this.txt_frameStep.Location = new System.Drawing.Point(315, 53);
+            this.txt_frameStep.Multiline = false;
+            this.txt_frameStep.Name = "txt_frameStep";
+            this.txt_frameStep.NumberOnly = true;
+            this.txt_frameStep.Padding = new System.Windows.Forms.Padding(5);
+            this.txt_frameStep.Radius = 4;
+            this.txt_frameStep.Size = new System.Drawing.Size(87, 30);
+            this.txt_frameStep.TabIndex = 30;
+            this.txt_frameStep.TabStop = false;
+            this.txt_frameStep.Text = "1";
+            this.txt_frameStep.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txt_frameStep.TextChanged += new System.EventHandler(this.txt_frameStep_TextChanged);
+            // 
+            // txt_frameIndex
+            // 
+            this.txt_frameIndex.BackColor = System.Drawing.Color.Transparent;
+            this.txt_frameIndex.BackgroundColor = System.Drawing.Color.White;
+            this.txt_frameIndex.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(133)))), ((int)(((byte)(200)))));
+            // 
+            // 
+            // 
+            this.txt_frameIndex.Button.Active1 = System.Drawing.Color.DodgerBlue;
+            this.txt_frameIndex.Button.Active2 = System.Drawing.Color.DeepSkyBlue;
+            this.txt_frameIndex.Button.BackColor = System.Drawing.Color.Transparent;
+            this.txt_frameIndex.Button.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.txt_frameIndex.Button.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.txt_frameIndex.Button.ForeColor = System.Drawing.Color.White;
+            this.txt_frameIndex.Button.Icon = null;
+            this.txt_frameIndex.Button.ImageLocation = new System.Drawing.Point(0, 0);
+            this.txt_frameIndex.Button.ImageSize = new System.Drawing.Size(22, 22);
+            this.txt_frameIndex.Button.Inactive1 = System.Drawing.Color.DeepSkyBlue;
+            this.txt_frameIndex.Button.Inactive2 = System.Drawing.Color.DodgerBlue;
+            this.txt_frameIndex.Button.Location = new System.Drawing.Point(0, 0);
+            this.txt_frameIndex.Button.Name = "";
+            this.txt_frameIndex.Button.Radius = 0;
+            this.txt_frameIndex.Button.Size = new System.Drawing.Size(110, 30);
+            this.txt_frameIndex.Button.Stroke = 0;
+            this.txt_frameIndex.Button.StrokeColor = System.Drawing.Color.Gray;
+            this.txt_frameIndex.Button.TabIndex = 1;
+            this.txt_frameIndex.Button.TabStop = false;
+            this.txt_frameIndex.Button.Transparency = false;
+            this.txt_frameIndex.Button.Visible = false;
+            this.txt_frameIndex.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txt_frameIndex.ForeColor = System.Drawing.SystemColors.WindowText;
+            this.txt_frameIndex.Location = new System.Drawing.Point(106, 53);
+            this.txt_frameIndex.Multiline = false;
+            this.txt_frameIndex.Name = "txt_frameIndex";
+            this.txt_frameIndex.NumberOnly = true;
+            this.txt_frameIndex.Padding = new System.Windows.Forms.Padding(5);
+            this.txt_frameIndex.Radius = 4;
+            this.txt_frameIndex.Size = new System.Drawing.Size(96, 30);
+            this.txt_frameIndex.TabIndex = 29;
+            this.txt_frameIndex.TabStop = false;
+            this.txt_frameIndex.Text = "0";
+            this.txt_frameIndex.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txt_frameIndex.TextChanged += new System.EventHandler(this.txt_startFrame_TextChanged);
             // 
             // label5
             // 
@@ -235,9 +245,9 @@ namespace Yololytic
             this.label1.Location = new System.Drawing.Point(226, 59);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(73, 19);
+            this.label1.Size = new System.Drawing.Size(77, 19);
             this.label1.TabIndex = 25;
-            this.label1.Text = "Skip frame";
+            this.label1.Text = "Frame step";
             // 
             // label2
             // 
@@ -364,16 +374,6 @@ namespace Yololytic
             this.columnHeader3.Text = "Score";
             this.columnHeader3.Width = 100;
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.BackColor = System.Drawing.SystemColors.Highlight;
-            this.pictureBox1.Location = new System.Drawing.Point(1, 1);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(737, 313);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 0;
-            this.pictureBox1.TabStop = false;
-            // 
             // FormVideo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -385,12 +385,12 @@ namespace Yololytic
             this.Name = "FormVideo";
             this.Text = "FormExtract";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FormExtract_FormClosing);
-            this.Load += new System.EventHandler(this.FormExtract_Load);
+            this.Load += new System.EventHandler(this.FormVideo_Load);
             this.SizeChanged += new System.EventHandler(this.FormExtract_SizeChanged);
             this.pnCamera1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -411,8 +411,8 @@ namespace Yololytic
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label5;
-        private RoundedTextBox txt_startFrame;
-        private RoundedTextBox txt_skipFrame;
+        private RoundedTextBox txt_frameIndex;
+        private RoundedTextBox txt_frameStep;
         private RoundedTextBox txt_minArea;
         private System.Windows.Forms.PictureBox pictureBox1;
     }

@@ -63,6 +63,16 @@ namespace Yololytic.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap close_red_32 {
+            get {
+                object obj = ResourceManager.GetObject("close_red_32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap copy16 {
             get {
                 object obj = ResourceManager.GetObject("copy16", resourceCulture);

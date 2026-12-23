@@ -45,7 +45,7 @@ namespace Yololytic
 
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-        public static void DrawObject(Bitmap bmp, List<Box> boxes, int selectedIndex = -1)
+        public static void DrawObject(Bitmap bmp, List<Box> boxes, bool drawRect, bool drawText, int selectedIndex = -1)
         {
             if(boxes == null || boxes.Count == 0)
                 return;
@@ -73,22 +73,28 @@ namespace Yololytic
                         }
                     }
 
-                    if(i == selectedIndex)
+                    if(drawRect)
                     {
-                        Pen p = m_pens[classID];
-                        g.DrawRectangle(p, rect);
-                    }
-                    else
-                    {
-                        Pen p = new Pen(Color.FromArgb(100, m_pens[classID].Color), thickness);
-                        g.DrawRectangle(p, rect);
+                        if(i == selectedIndex)
+                        {
+                            Pen p = m_pens[classID];
+                            g.DrawRectangle(p, rect);
+                        }
+                        else
+                        {
+                            Pen p = new Pen(Color.FromArgb(100, m_pens[classID].Color), thickness);
+                            g.DrawRectangle(p, rect);
+                        }
                     }
 
-                    Brush brush = m_brushes[classID];
-                    string className = box.className + " " + box.score.ToString("0.00");
-                    SizeF textSize = g.MeasureString(className, myFont);                    
-                    g.FillRectangle(brush, rect.X - 2, rect.Y - textSize.Height, textSize.Width + 4, textSize.Height);
-                    g.DrawString(className, myFont, whiteBrush, rect.X, rect.Y - textSize.Height);
+                    if(drawText)
+                    {
+                        Brush brush = m_brushes[classID];
+                        string className = box.className + " " + box.score.ToString("0.00");
+                        SizeF textSize = g.MeasureString(className, myFont);
+                        g.FillRectangle(brush, rect.X - 2, rect.Y - textSize.Height, textSize.Width + 4, textSize.Height);
+                        g.DrawString(className, myFont, whiteBrush, rect.X, rect.Y - textSize.Height);
+                    }                    
                 }
             }
         }

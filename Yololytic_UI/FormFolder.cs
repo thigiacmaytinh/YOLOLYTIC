@@ -11,12 +11,14 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Runtime.ExceptionServices;
+using System.Runtime.InteropServices.ComTypes;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using TGMT;
 using TGMTcs;
+using static Yololytic.Const;
 
 
 namespace Yololytic
@@ -31,13 +33,20 @@ namespace Yololytic
 
         Stopwatch _watch = new Stopwatch();
 
-
+        int _imageIdx = -1;
         string _inputDir = "";
         string _outputDir = "";
         bool _enableOutput = false;
         string _imagePath = "";
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        Bitmap m_bmp;
+        double m_scaleX = 0;
+        double m_scaleY = 0;
+        double m_aspect = 0;
+
+        string _outputMode = OutputModes.ExtractLabel;
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         public FormFolder()
         {
@@ -48,7 +57,7 @@ namespace Yololytic
             this.FormBorderStyle = FormBorderStyle.None;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
         
         public static FormFolder GetInstance()
         {
@@ -57,18 +66,24 @@ namespace Yololytic
             return _instance;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void FormFolder_Load(object sender, EventArgs e)
         {
             txt_inputFolder.Text = TGMTregistry.GetInstance().ReadString("inputFolder");
             txt_outputFolder.Text = TGMTregistry.GetInstance().ReadString("outputFolder");
-            chk_outputFolder.Checked = TGMTregistry.GetInstance().ReadBool("enableOutput");
+            _enableOutput = TGMTregistry.GetInstance().ReadBool("enableOutput");
+            chk_outputFolder.Checked = _enableOutput;
 
-            if (TGMTregistry.GetInstance().ReadString("folder_mode", "extract") == "extract")
+
+            _outputMode = TGMTregistry.GetInstance().ReadString("folder_mode", OutputModes.ExtractLabel);
+            if (_outputMode == OutputModes.Draw)
+                rd_draw.Checked = true;
+            else if (_outputMode == OutputModes.ExtractLabel)
                 rd_extract.Checked = true;
             else
-                rd_draw.Checked = true;
+                rd_crop.Checked = true;
+
 
 
             int splitterDistance1 = TGMTregistry.GetInstance().ReadInt("splitContainer1", -1);
@@ -78,12 +93,21 @@ namespace Yololytic
             _inited = true;
         }
 
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        private void FormFolder_SizeChanged(object sender, EventArgs e)
+        {
+            AdjustSize();
+        }
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
+
         private void FormFolder_EnabledChanged(object sender, EventArgs e)
         {
             OnFormSelected(this.Enabled);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         public void OnFormSelected(bool selected)
         {
@@ -96,7 +120,7 @@ namespace Yololytic
             }
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void txt_inputFolder_TextChanged(object sender, EventArgs e)
         {
@@ -107,7 +131,7 @@ namespace Yololytic
             TGMTregistry.GetInstance().SaveValue("inputFolder", txt_inputFolder.Text);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void txt_outputFolder_TextChanged(object sender, EventArgs e)
         {
@@ -117,25 +141,47 @@ namespace Yololytic
             TGMTregistry.GetInstance().SaveValue("outputFolder", txt_outputFolder.Text);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void chk_outputFolder_CheckedChanged(object sender, EventArgs e)
         {
-            if (chk_outputFolder.Checked)
-            {
-                txt_outputFolder.Enabled = true;
-                _enableOutput = true;
-            }
-            else
-            {
-                txt_outputFolder.Enabled = false;
-                _enableOutput = false;
-            }
+            txt_outputFolder.Enabled =
+            rd_crop.Enabled =
+            rd_draw.Enabled =
+            rd_extract.Enabled =
+            _enableOutput = chk_outputFolder.Checked;            
 
             TGMTregistry.GetInstance().SaveValue("enableOutput", chk_outputFolder.Checked);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        private void rd_draw_CheckedChanged(object sender, EventArgs e)
+        {
+            if(!_inited)
+                return;
+            OnOutputModeChanged();
+        }
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        private void rd_extract_CheckedChanged(object sender, EventArgs e)
+        {
+            if(!_inited)
+                return;
+            OnOutputModeChanged();
+        }
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        private void rd_crop_CheckedChanged(object sender, EventArgs e)
+        {
+            if(!_inited)
+                return;
+            OnOutputModeChanged();
+        }
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void workerLoadFile_DoWork(object sender, DoWorkEventArgs e)
         {
@@ -166,7 +212,7 @@ namespace Yololytic
             e.Result = files;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void workerLoadFile_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
@@ -196,15 +242,12 @@ namespace Yololytic
             btn_detect.Enabled = true;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void btn_detect_Click(object sender, EventArgs e)
         {
             if(btn_detect.Text == "Start")
             {
-                if(workerDetect.IsBusy)
-                    return;
-
                 btn_detect.Text = "Stop";
 
                 _watch.Start();
@@ -230,11 +273,11 @@ namespace Yololytic
             }
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void workerDetect_DoWork(object sender, DoWorkEventArgs e)
         {
-            bool draw = rd_draw.Checked;
+            //bool draw = rd_draw.Checked;
             int imageCount = _filePaths.Count;
 
             Predicted[] orderedResults = new Predicted[imageCount];
@@ -285,7 +328,7 @@ namespace Yololytic
                                 Box box = result.boxes[j];
                                 if(Program.minScoreEnabled && box.score < Program.minScore)
                                     continue;
-                                if(Program.selectClass && !Program.classSelecteds.Contains(box.classID))
+                                if(Program.enableFilterClass && !Program.classSelecteds.Contains(box.classID))
                                     continue;
 
                                 filteredResult.boxes.Add(box);
@@ -296,12 +339,32 @@ namespace Yololytic
 
                         if(_enableOutput)
                         {
-                            if(draw)
+                            if(_outputMode == OutputModes.Draw)
                             {
                                 if(filteredResult.bitmap != null)
                                     filteredResult.bitmap.Save(outputPathAbs, ImageFormat.Jpeg);
                             }
-                            else
+                            else if(_outputMode == OutputModes.Crop)
+                            {
+                                using(Bitmap bmp = new Bitmap(inputPathAbs))
+                                {
+                                    for(int j = 0; j < filteredResult.boxes.Count; j++)
+                                    {
+                                        Box box = filteredResult.boxes[j];
+                                        Rectangle rect = box.rect;
+                                        rect.Intersect(new Rectangle(0, 0, bmp.Width, bmp.Height));
+                                        if(rect.Width <= 0 || rect.Height <= 0)
+                                            continue;
+                                        using(Bitmap croppedBmp = bmp.Clone(rect, bmp.PixelFormat))
+                                        {
+                                            string fileName = Path.GetFileNameWithoutExtension(_filePaths[i]) + "_" + (j + 1) + ".jpg";
+                                            string croppedPath = Path.Combine(_outputDir, fileName);
+                                            croppedBmp.Save(croppedPath, ImageFormat.Jpeg);
+                                        }
+                                    }
+                                }
+                            }
+                            else if(_outputMode == OutputModes.ExtractLabel)
                             {
                                 using(Bitmap bmp = new Bitmap(inputPathAbs))
                                 {
@@ -310,8 +373,10 @@ namespace Yololytic
                                     {
                                         content.Add(GenRow(bmp.Width, bmp.Height, filteredResult.boxes[j]));
                                     }
-
-                                    bmp.Save(outputPathAbs, ImageFormat.Jpeg);
+                                    if(!File.Exists(outputPathAbs))
+                                    {
+                                        bmp.Save(outputPathAbs, ImageFormat.Jpeg);
+                                    }
 
                                     string labelPath = Path.Combine(_outputDir, Path.GetFileNameWithoutExtension(_filePaths[i]) + ".txt");
                                     File.WriteAllLines(labelPath, content.ToArray());
@@ -364,7 +429,7 @@ namespace Yololytic
                 e.Cancel = true;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void workerDetect_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
@@ -376,7 +441,7 @@ namespace Yololytic
             FormMain.GetInstance().PrintSuccess(string.Format( "Elapsed: {0} ms", _watch.ElapsedMilliseconds));
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void splitContainer1_SplitterMoved(object sender, SplitterEventArgs e)
         {
@@ -386,10 +451,11 @@ namespace Yololytic
             TGMTregistry.GetInstance().SaveValue("splitContainer1", distance);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void listView1_SelectedIndexChanged(object sender, EventArgs e)
         {
+            _imageIdx = -1;
             if (listView1.SelectedIndices.Count == 0)
             {
                 listView2.Items.Clear();
@@ -398,21 +464,24 @@ namespace Yololytic
 
             listView2.Items.Clear();
 
-            int selectedIndex = listView1.SelectedIndices[0];
+            _imageIdx = listView1.SelectedIndices[0];
 
-            _imagePath = _inputDir + _filePaths[selectedIndex];
+            _imagePath = _inputDir + _filePaths[_imageIdx];
 
-            Bitmap bmp = TGMTimage.LoadBitmapWithoutLock(_imagePath);
-            if (_results.Count <= selectedIndex)
+            m_bmp = TGMTimage.LoadBitmapWithoutLock(_imagePath);
+            AdjustSize();
+
+            if (_results.Count <= _imageIdx)
             {
-                pictureBox1.Image = bmp;
+                pictureBox1.Image = m_bmp;
                 return;
-            }               
+            }
 
             
-            Predicted predicted = _results[selectedIndex];
-            Util.DrawObject(bmp, predicted.boxes, selectedIndex);
-            pictureBox1.Image = bmp;
+            Predicted predicted = _results[_imageIdx];
+            Util.DrawObject(m_bmp, predicted.boxes, Program.drawRect, Program.drawText, _imageIdx);
+            pictureBox1.Image = m_bmp;
+            
 
             List <ListViewItem> items = new List<ListViewItem>();
 
@@ -446,6 +515,16 @@ namespace Yololytic
 
         ///////////////////////////////////////////////////////////////////////////////////////////////
 
+        private void listView1_KeyDown(object sender, KeyEventArgs e)
+        {
+            if(e.KeyCode == Keys.Delete)
+            {
+                DeleteImage();
+            }
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////
+
         private void listView2_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (listView2.SelectedIndices.Count == 0)
@@ -465,7 +544,7 @@ namespace Yololytic
             Box box = predicted.boxes[selectedIndex];
             string inputPathAbs = _inputDir + _filePaths[imageIndex];
             Bitmap bmp = TGMTimage.LoadBitmapWithoutLock(inputPathAbs);
-            Util.DrawObject(bmp, predicted.boxes, selectedIndex);
+            Util.DrawObject(bmp, predicted.boxes, Program.drawRect, Program.drawText, selectedIndex);
             pictureBox1.Image = bmp;
         }
 
@@ -483,23 +562,7 @@ namespace Yololytic
             return box.classID + " " + cx + " " + cy + " " + w + " " + h;
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-        private void rd_draw_CheckedChanged(object sender, EventArgs e)
-        {
-            if (rd_draw.Checked)
-                TGMTregistry.GetInstance().SaveValue("folder_mode", "draw");
-        }
-
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-        private void rd_extract_CheckedChanged(object sender, EventArgs e)
-        {
-            if (rd_extract.Checked)
-                TGMTregistry.GetInstance().SaveValue("folder_mode", "extract");
-        }
-
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void btn_openFolder_Click(object sender, EventArgs e)
         {
@@ -509,7 +572,7 @@ namespace Yololytic
             System.Diagnostics.Process.Start("explorer.exe", "/select,\"" + _imagePath + "\"");
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void btn_copyImage_Click(object sender, EventArgs e)
         {
@@ -523,7 +586,7 @@ namespace Yololytic
             FormMain.GetInstance().PrintSuccess("Copied! Now open any folder and press Ctrl+V to paste.");
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         private void btn_copyImgPath_Click(object sender, EventArgs e)
         {
@@ -534,6 +597,95 @@ namespace Yololytic
             }
         }
 
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
 
+        private void btn_delete_Click(object sender, EventArgs e)
+        {
+            DeleteImage();
+        }
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        void DeleteImage()
+        {
+            if(_imagePath == "" || _imageIdx == -1)
+                return;
+
+            try
+            {
+                string ext = Path.GetExtension(_imagePath).ToLower();
+                string labelPath = _imagePath.Replace(ext, ".txt");
+
+                int lastIdx = _imageIdx;
+                File.Delete(_imagePath);      
+                
+                if(File.Exists(labelPath))
+                {
+                    File.Delete(labelPath);
+                }
+
+
+                _filePaths.RemoveAt(_imageIdx);
+                _results.RemoveAt(_imageIdx);
+                listView1.Items.RemoveAt(_imageIdx);
+                FormMain.GetInstance().PrintSuccess("Deleted: " + _imagePath);
+
+                if(lastIdx < listView1.Items.Count)
+                {
+                    listView1.Items[lastIdx].Selected = true;
+                }
+                else if(listView1.Items.Count > 0)
+                {
+                    listView1.Items[listView1.Items.Count - 1].Selected = true;
+                }
+            }
+            catch(Exception ex)
+            {
+                FormMain.GetInstance().PrintError("Failed to delete: " + _imagePath + "\n" + ex.Message);
+            }
+        }
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        void AdjustSize()
+        {
+            if(m_bmp == null)
+                return;
+
+            m_aspect = (double)m_bmp.Width / (double)m_bmp.Height;
+            double panelAspect = (double)panelPicture.Width / (double)panelPicture.Height;
+            if(m_aspect > panelAspect)
+            {
+                pictureBox1.Width = panelPicture.Width;
+                pictureBox1.Height = (int)(pictureBox1.Width / m_aspect);
+            }
+            else if(m_aspect < panelAspect)
+            {
+                pictureBox1.Height = panelPicture.Height;
+                pictureBox1.Width = (int)(pictureBox1.Height * m_aspect);
+            }
+            m_scaleX = (double)m_bmp.Width / pictureBox1.Width;
+            m_scaleY = (double)m_bmp.Height / pictureBox1.Height;
+        }
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        void OnOutputModeChanged()
+        {
+            if(rd_draw.Checked)
+            {
+                _outputMode = OutputModes.Draw;
+            }
+            else if(rd_extract.Checked)
+            {
+                _outputMode = OutputModes.ExtractLabel;
+            }
+            else
+            {
+                _outputMode = OutputModes.Crop;
+            }
+
+            TGMTregistry.GetInstance().SaveValue("folder_mode", _outputMode);
+        }
     }
 }

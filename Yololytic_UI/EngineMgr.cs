@@ -20,7 +20,7 @@ namespace Yololytic
         public static object _locker = new object();
         private static EngineMgr m_instance = null;
 
-        int _max_reader = 1;
+        int _max_reader = 0;
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -43,6 +43,7 @@ namespace Yololytic
         {
             _readers.Clear();
             _frees.Clear();
+			_max_reader = 0;
         }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -53,7 +54,17 @@ namespace Yololytic
             {
                 return null;
             }
-            Bitmap bmp = new Bitmap(filePath);
+
+            Bitmap bmp;
+            try
+            {
+                bmp = new Bitmap(filePath);
+            }
+            catch(Exception e)
+            {
+                return null;
+            }
+            
             Predicted result = Detect(bmp);
             bmp.Dispose();
             return result;
@@ -113,6 +124,9 @@ namespace Yololytic
             get { return _max_reader; }
             set
             {
+				if(value == _max_reader)
+					return;
+
                 if(value < 1)
                     value = 1;
 

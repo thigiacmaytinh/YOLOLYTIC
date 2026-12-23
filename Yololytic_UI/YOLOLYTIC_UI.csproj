@@ -139,6 +139,7 @@
     <Compile Include="..\lib\TGMTcs\src\TGMTutil.cs">
       <Link>TGMTcs\TGMTutil.cs</Link>
     </Compile>
+    <Compile Include="Const.cs" />
     <Compile Include="EngineMgr.cs" />
     <Compile Include="FormCamera.cs">
       <SubType>Form</SubType>

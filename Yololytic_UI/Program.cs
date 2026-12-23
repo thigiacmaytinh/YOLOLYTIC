@@ -17,14 +17,17 @@ namespace Yololytic
         public static float minScore = 0.2f;
         public static List<string> classNames = new List<string>();
 
-        public static bool selectClass = false;
-        public static List<int> classSelecteds = new List<int>();
+        public static bool enableFilterClass = false;
+        public static List<int> classSelecteds = new List<int> {0 };
 
         public static string weightPath = "";
         public static string classesPath = "";
         public static int inputWidth = 640;
         public static int inputHeight = 640;
 
+
+        public static bool drawRect = true;
+        public static bool drawText = true;
 
         /// <summary>
         /// The main entry point for the application.
