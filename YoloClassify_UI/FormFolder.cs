@@ -326,6 +326,12 @@ namespace YoloClassify
                     Bitmap bmp = new Bitmap(inputPathAbs);
 
                     string classFolder = Path.Combine(m_outputDir, result.className);
+
+                    if (!Directory.Exists(classFolder))
+                    {
+                        Directory.CreateDirectory(classFolder);
+                    }
+
                     string outputPathAbs = Path.Combine(classFolder, _filePaths[i]);
                     bmp.Save(outputPathAbs, ImageFormat.Jpeg);
                 }
