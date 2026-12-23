@@ -6,8 +6,8 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{C55C654B-9B9B-46BF-8ABF-4848B4D7C9C0}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <RootNamespace>YoloClassifier</RootNamespace>
-    <AssemblyName>YoloClassifier</AssemblyName>
+    <RootNamespace>YoloClassify</RootNamespace>
+    <AssemblyName>YoloClassify</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
